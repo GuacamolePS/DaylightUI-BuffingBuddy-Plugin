@@ -4,7 +4,7 @@
 ## Author: Custom
 ## Category: DaylightUI Plugins
 ## Group: BuffingBuddy
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\AddOns\BuffingBuddy\Media\icon.png
 ## Dependencies: DaylightUI
 ## SavedVariablesPerCharacter: BuffingBuddyDB

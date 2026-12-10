@@ -28,7 +28,7 @@ local DEFAULT_WHISPER = "Hi <name>, thank you so much for the buff!"
 -- Ally-castable buffs per class (ranks ordered lowest -> highest).
 local CLASS_BUFFS = {
     MAGE = {
-        { cast = { 1459, 1460, 1461, 10156, 10157, 27126 }, equivalent = { 23028, 27127 } }, -- Arcane Intellect
+        { cast = { 1459, 1460, 1461, 10156, 10157, 27126 }, equivalent = { 23028, 27127 }, skipClasses = { WARRIOR = true, ROGUE = true } }, -- Arcane Intellect
     },
     PRIEST = {
         { cast = { 1243, 1244, 1245, 2791, 10937, 10938, 25389 }, equivalent = { 21562, 21564, 25392 } }, -- Power Word: Fortitude
@@ -199,6 +199,7 @@ local function rebuildKnownBuffs()
                     learnedRanks = learnedRanks,
                     blessing = entry.blessing,
                     blessingKey = entry.blessingKey,
+                    skipClasses = entry.skipClasses,
                 }
             end
         end
@@ -341,9 +342,11 @@ local function scanMissingBuffs()
                         end
                     else
                         for _, buff in ipairs(knownBuffs) do
-                            local supExp = suppressedUntil[guid .. ":" .. buff.spellID]
-                            if (not supExp or now >= supExp) and isInRange(buff, unit) and not unitHasBuff(unit, buff) then
-                                addResult(results, unit, guid, unitName, fullName, classToken, buff)
+                            if not (buff.skipClasses and classToken and buff.skipClasses[classToken]) then
+                                local supExp = suppressedUntil[guid .. ":" .. buff.spellID]
+                                if (not supExp or now >= supExp) and isInRange(buff, unit) and not unitHasBuff(unit, buff) then
+                                    addResult(results, unit, guid, unitName, fullName, classToken, buff)
+                                end
                             end
                         end
                     end
