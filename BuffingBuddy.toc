@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: BuffingBuddy (DaylightUI Plugin)
+## Notes: Small movable window showing nearby allies in range missing your class buffs, with optional thank-you whispers.
+## Author: Custom
+## Category: DaylightUI Plugins
+## Group: BuffingBuddy
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\BuffingBuddy\Media\icon.png
+## Dependencies: DaylightUI
+## SavedVariablesPerCharacter: BuffingBuddyDB
+
+Core.lua
