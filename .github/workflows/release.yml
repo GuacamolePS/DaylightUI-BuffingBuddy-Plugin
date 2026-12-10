@@ -20,10 +20,10 @@ jobs:
           mkdir -p release/BuffingBuddy
           cp -r BuffingBuddy.toc Core.lua Media README.md release/BuffingBuddy/
           cd release
-          zip -r "../BuffingBuddy-${{ github.ref_name }}.zip" BuffingBuddy
+          zip -r "../BuffingBuddy.zip" BuffingBuddy
 
       - name: Attach ZIP to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: BuffingBuddy-${{ github.ref_name }}.zip
+          files: BuffingBuddy.zip
           generate_release_notes: true
