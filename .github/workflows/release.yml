@@ -1,0 +1,29 @@
+name: Release Addon
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package BuffingBuddy ZIP
+        run: |
+          mkdir -p release/BuffingBuddy
+          cp -r BuffingBuddy.toc Core.lua Media README.md release/BuffingBuddy/
+          cd release
+          zip -r "../BuffingBuddy-${{ github.ref_name }}.zip" BuffingBuddy
+
+      - name: Attach ZIP to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: BuffingBuddy-${{ github.ref_name }}.zip
+          generate_release_notes: true

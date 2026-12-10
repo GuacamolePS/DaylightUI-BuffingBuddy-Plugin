@@ -6,6 +6,15 @@
 
 ---
 
+## Installation
+
+1. Download the latest `BuffingBuddy-v*.zip` from the [**Releases**](https://github.com/GuacamolePS/Buffing-Buddy-Daylight-UI-Plugin/releases) page.
+2. Extract the `BuffingBuddy` folder into your `Interface\AddOns\` directory.
+   *(If you use **Code → Download ZIP** instead, rename the extracted folder to `BuffingBuddy`.)*
+3. Make sure **DaylightUI** is installed and enabled.
+
+---
+
 ## Features
 
 - **Open World Radar**: Automatically detects nearby players outside your party/raid who are in range and missing your class buffs (Mage, Priest, Druid, Paladin) — disabled inside instances.
