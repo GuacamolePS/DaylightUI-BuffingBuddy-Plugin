@@ -8,9 +8,8 @@
 
 ## Installation
 
-1. Download `BuffingBuddy.zip` from the latest release on the [**Releases**](https://github.com/GuacamolePS/Buffing-Buddy-Daylight-UI-Plugin/releases) page.
+1. Download [**BuffingBuddy.zip**](https://github.com/GuacamolePS/Buffing-Buddy-Daylight-UI-Plugin/releases/latest/download/BuffingBuddy.zip) from the latest release (or browse all versions on the [**Releases**](https://github.com/GuacamolePS/Buffing-Buddy-Daylight-UI-Plugin/releases) page).
 2. Extract the `BuffingBuddy` folder into your `Interface\AddOns\` directory.
-   *(If you use **Code → Download ZIP** instead, rename the extracted folder to `BuffingBuddy`.)*
 3. Make sure **DaylightUI** is installed and enabled.
 
 ---
