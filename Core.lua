@@ -640,6 +640,7 @@ local function applyEntries(entries)
     scrollChild:SetSize(contentWidth, childHeight)
     scrollFrame:EnableMouseWheel(needsScroll)
 
+    local showBuffName = getSetting("showBuffName") ~= false
     local fontPath = API.Font()
     local spellFontSize = math.max(9, fontSize - 2)
 
@@ -658,15 +659,24 @@ local function applyEntries(entries)
 
         row.data = data
         row.icon:SetTexture(data.icon)
-        row.name:SetText(data.target)
+        row.name:SetText((not showBuffName and data.fullName) or data.target)
         if data.class then
             local cr, cg, cb = API.ClassColor(data.class)
             row.name:SetTextColor(cr, cg, cb)
         else
             row.name:SetTextColor(colors.VALUE[1], colors.VALUE[2], colors.VALUE[3])
         end
-        row.spell:SetText(data.spellName)
-        row.spell:SetTextColor(colors.LABEL[1], colors.LABEL[2], colors.LABEL[3])
+        row.name:ClearAllPoints()
+        row.name:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
+        if showBuffName then
+            row.name:SetPoint("RIGHT", row, "CENTER", 12, 0)
+            row.spell:SetText(data.spellName)
+            row.spell:SetTextColor(colors.LABEL[1], colors.LABEL[2], colors.LABEL[3])
+            row.spell:Show()
+        else
+            row.name:SetPoint("RIGHT", row, "RIGHT", -2, 0)
+            row.spell:Hide()
+        end
         row:Show()
         if caster and row:IsMouseOver() and not InCombatLockdown() then
             local attrs = buildCastAttrs(data)
@@ -842,6 +852,7 @@ DUI:RegisterModule(addon, {
         maxRows = 3,
         fontSize = 12,
         iconSize = 18,
+        showBuffName = true,
     },
     options = {
         pages = {
@@ -944,6 +955,12 @@ DUI:RegisterModule(addon, {
                     {
                         label = "Look & Feel",
                         items = {
+                            {
+                                type = "toggle",
+                                key = "showBuffName",
+                                label = "Show buff name",
+                                desc = "Display the missing buff name next to the player name. Turn off to show only the buff icon and player name.",
+                            },
                             {
                                 type = "slider",
                                 key = "windowWidth",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3
+- Added "Show buff name" toggle in Look & Feel (enabled by default); turning it off shows only the buff icon and player name.
+
 ## 1.0.2
 - Updated window frame to match DaylightUI card style (sharp corners, bottom-right chamfer, and class-colored top accent line).
 
