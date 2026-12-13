@@ -1,0 +1,6 @@
+package-as: BuffingBuddy
+
+ignore:
+  - .github
+  - .gitignore
+  - CHANGELOG.md

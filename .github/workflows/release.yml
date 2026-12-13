@@ -49,3 +49,9 @@ jobs:
         with:
           files: BuffingBuddy.zip
           body: ${{ steps.changelog.outputs.body }}
+
+      - name: Upload to CurseForge
+        if: ${{ secrets.CF_API_KEY != '' }}
+        uses: BigWigsMods/packager@v2
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
