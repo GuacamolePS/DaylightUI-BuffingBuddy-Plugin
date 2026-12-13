@@ -432,6 +432,38 @@ local headerText = API.Text(frame, "small", "LEFT")
 headerText:SetPoint("TOPLEFT", PAD_X, -5)
 headerText:SetText("BuffingBuddy")
 
+local CARD_CUT = 12
+local TOP_LINE_H = API.LINE or 2
+local topLineFrame = CreateFrame("Frame", nil, frame)
+topLineFrame:SetAllPoints(frame)
+topLineFrame:SetFrameLevel(frame:GetFrameLevel() + 12)
+topLineFrame:EnableMouse(false)
+
+local topLine = topLineFrame:CreateTexture(nil, "OVERLAY", nil, 7)
+topLine:SetTexture("Interface\\Buttons\\WHITE8X8")
+topLine:SetHeight(TOP_LINE_H)
+
+local function applyFrameChrome()
+    API.Skin(frame, { window = true, cornerPx = 0, noBevel = true })
+    if DUI.Style and DUI.Style.CutShell then
+        DUI.Style.CutShell(frame, CARD_CUT)
+    end
+    local one = (DUI.Pixel and DUI.Pixel.Px) and DUI.Pixel.Px(frame, 1) or 1
+    topLineFrame:SetFrameLevel(frame:GetFrameLevel() + 12)
+    topLine:ClearAllPoints()
+    topLine:SetPoint("TOPLEFT", frame, "TOPLEFT", one, -one)
+    topLine:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -one, -one)
+    topLine:SetHeight(TOP_LINE_H)
+    local _, playerClass = UnitClass("player")
+    local cr, cg, cb = API.ClassColor(playerClass)
+    if cr then
+        topLine:SetVertexColor(cr, cg, cb, 1)
+    else
+        local rAcc, gAcc, bAcc = API.Accent()
+        topLine:SetVertexColor(rAcc, gAcc, bAcc, 1)
+    end
+end
+
 local previewTag = API.Text(frame, "tiny", "RIGHT")
 previewTag:SetPoint("TOPRIGHT", -PAD_X, -6)
 previewTag:SetText("PREVIEW")
@@ -596,10 +628,11 @@ local function applyEntries(entries)
     if newHeight ~= lastHeight or frameW ~= lastWidth then
         lastWidth, lastHeight = frameW, newHeight
         frame:SetSize(frameW, newHeight)
-        API.Skin(frame, { window = true })
+        frame._skinnedOnce = true
+        applyFrameChrome()
     elseif not frame._skinnedOnce then
         frame._skinnedOnce = true
-        API.Skin(frame, { window = true })
+        applyFrameChrome()
     end
 
     local contentWidth = math.max(80, frameW - PAD_X * 2 - (needsScroll and 8 or 0))
