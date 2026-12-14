@@ -4,10 +4,16 @@
 ## Author: Custom
 ## Category: DaylightUI Plugins
 ## Group: BuffingBuddy
-## Version: 1.0.3
+## Version: 1.1.0
 ## X-Curse-Project-ID: 1872223
 ## IconTexture: Interface\AddOns\BuffingBuddy\Media\icon.png
 ## Dependencies: DaylightUI
 ## SavedVariablesPerCharacter: BuffingBuddyDB
 
 Core.lua
+Buffs.lua
+Debuffs.lua
+BuffThanks.lua
+Window.lua
+Overlaps.lua
+Options.lua

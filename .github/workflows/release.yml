@@ -40,7 +40,7 @@ jobs:
       - name: Package BuffingBuddy ZIP
         run: |
           mkdir -p release/BuffingBuddy
-          cp -r BuffingBuddy.toc Core.lua Media README.md release/BuffingBuddy/
+          cp -r BuffingBuddy.toc *.lua Media README.md release/BuffingBuddy/
           cd release
           zip -r "../BuffingBuddy.zip" BuffingBuddy
 
